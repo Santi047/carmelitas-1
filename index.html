@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iglesia Católica — Comunidad</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:#ffffff;
+      --fg:#111827;
+      --accent:#7846e6;
+      --card:rgba(255,255,255,0.60);
+      --radius:22px;
+      --shadow:0 10px 35px rgba(0,0,0,0.12);
+      --blur:16px;
+      --texture:url("https://www.transparenttextures.com/patterns/white-wall.png");
+      --hero-img:url("img/carmelo.jpg");
+      --hero-overlay:linear-gradient(rgba(30,30,40,0.55),rgba(30,30,40,0.45));
+    }
+
+    body[data-theme="dark"] {
+      --bg:#0e0e14;
+      --fg:#f3f4f6;
+      --card:rgba(20,20,28,0.55);
+      --shadow:0 10px 35px rgba(0,0,0,0.7);
+      --texture:none;
+      --hero-overlay:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.55));
+    }
+
+    html, body {
+      margin:0;
+      padding:0;
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      color:var(--fg);
+      background-image:var(--texture);
+      line-height:1.7;
+      transition:background .4s, color .4s;
+      scroll-behavior:smooth;
+    }
+
+    header {
+      position:fixed;
+      top:0; left:0; right:0;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 30px;
+      background:var(--card);
+      backdrop-filter:blur(var(--blur));
+      box-shadow:var(--shadow);
+      z-index:1000;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      font-family:"EB Garamond", serif;
+      font-size:19px;
+    }
+
+    .brand img {
+      height:52px; width:52px;
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      object-fit:cover;
+    }
+
+    nav {
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    nav a button,
+    #themeToggle {
+      background:transparent;
+      border:0;
+      font-weight:600;
+      cursor:pointer;
+      padding:10px 16px;
+      border-radius:12px;
+      color:var(--fg);
+    }
+
+    nav a button:hover,
+    #themeToggle:hover {
+      background:rgba(0,0,0,0.06);
+    }
+
+    #menuToggle {
+      display: none;
+      font-size: 32px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      color: var(--fg);
+    }
+
+    .mobileMenu {
+      position: fixed;
+      top: 0;
+      right: -75%;
+      width: 70%;
+      height: 100%;
+      background: var(--card);
+      backdrop-filter: blur(var(--blur));
+      box-shadow: -5px 0 25px rgba(0,0,0,0.25);
+      padding: 90px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: 0.35s ease;
+      z-index: 999;
+    }
+
+    .mobileMenu.show { right: 0; }
+
+    @media(max-width:900px){
+      nav { display:none; }
+      #menuToggle { display:block; }
+    }
+
+    .hero {
+      min-height:100vh;
+      padding:150px 20px 80px;
+      background:var(--hero-overlay), var(--hero-img);
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      color:white;
+      text-align:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .card {
+      background:var(--card);
+      backdrop-filter:blur(var(--blur));
+      padding:40px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero h1 { font-size:48px; margin-bottom:10px; }
+    .hero img {
+      width:100%; max-height:350px;
+      object-fit:cover;
+      border-radius:var(--radius);
+      margin:24px 0;
+      box-shadow:var(--shadow);
+    }
+
+    .btn {
+      padding:14px 24px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:700;
+      border:0;
+    }
+
+    .btn-primary {
+      background:var(--accent);
+      color:white;
+    }
+
+    .btn-outline {
+      background:transparent;
+      border:2px solid white;
+      color:white;
+    }
+
+    footer {
+      padding:70px 18px;
+      background:#111;
+      color:#eee;
+      text-align:center;
+    }
+
+    /* LISTA DE AUDIOS */
+    #gregorianosBox {
+      margin-top:30px;
+      display:none;
+      text-align:left;
+    }
+
+    #gregorianosBox ul {
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    #gregorianosBox li {
+      margin-bottom:18px;
+      background:rgba(255,255,255,0.25);
+      padding:15px;
+      border-radius:16px;
+      backdrop-filter:blur(8px);
+    }
+
+    #gregorianosBox audio {
+      width:100%;
+      margin-top:10px;
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+
+  <header>
+    <div class="brand">
+      <img src="img/carmelitas.png" alt="logo" />
+      <div>
+        <strong>Monasterio Tradicional</strong><br>
+        <span style="font-size:14px; opacity:0.8">Oración, Silencio y Pobreza</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home"><button>Inicio</button></a>
+      <a href="comunidad.html"><button>Nuestra Comunidad</button></a>
+      <a href="vocaciones.html"><button>Vocaciones</button></a>
+      <a href="monasterio.html"><button>Nuestro Monasterio</button></a>
+      <a href="blog.html"><button>Blog</button></a>
+      <a href="recursos.html"><button>Recursos</button></a>
+      <a href="donaciones.html"><button>Donaciones</button></a>
+      <a href="contacto.html"><button>Contacto</button></a>
+      <button id="themeToggle">🌙</button>
+    </nav>
+
+    <button id="menuToggle">☰</button>
+  </header>
+
+  <div class="mobileMenu" id="mobileMenu">
+    <a href="#home"><button>Inicio</button></a>
+    <a href="comunidad.html"><button>Nuestra Comunidad</button></a>
+    <a href="vocaciones.html"><button>Vocaciones</button></a>
+    <a href="monasterio.html"><button>Nuestro Monasterio</button></a>
+    <a href="blog.html"><button>Blog</button></a>
+    <a href="recursos.html"><button>Recursos</button></a>
+    <a href="donaciones.html"><button>Donaciones</button></a>
+    <a href="contacto.html"><button>Contacto</button></a>
+    <button id="themeToggleMobile">🌙</button>
+  </div>
+
+  <section id="home" class="hero">
+    <div class="card">
+      <h1>BIENVENIDOS AL MONASTERIO NUESTRA SEÑORA DE LA SOLEDAD Y SAN JOSÉ</h1>
+      <p>Madres Carmelitas Descalzas</p>
+
+      <img src="img/24.jpg" alt="santa">
+
+      <div class="cta">
+        <button class="btn btn-primary">Pedir Oración</button>
+        <button id="btnGregorianos" class="btn btn-outline">Escuchar Gregorianos</button>
+      </div>
+
+      <!-- LISTA DE CANTOS -->
+      <div id="gregorianosBox">
+        <h3 style="color:white; margin-top:25px; text-align:center;">Cantos Gregorianos</h3>
+
+        <ul>
+          <li>
+            <strong>🎵 Salve Regina</strong>
+            <audio controls>
+              <source src="audio/17-antiphona---salve-regina.m4a" type="audio/mp3">
+            </audio>
+          </li>
+
+          <li>
+            <strong>🎵 Regina Caeli</strong>
+            <audio controls>
+              <source src="audio/gregorian-chant-regina-caeli-prayer-341917.mp3" type="audio/mp3">
+            </audio>
+          </li>
+
+          <li>
+            <strong>🎵 Ave María Gregoriano</strong>
+            <audio controls>
+              <source src="audio/ave-maria-latin-catholic-gregorian-chant-218251.mp3" type="audio/mp3">
+            </audio>
+          </li>
+        </ul>
+      </div>
+
+      <p style="margin-top:14px; text-align:justify;">
+        La Santísima Virgen María, modelo incomparable para todas las almas de vida contemplativa…
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Comunidad Carmelita  
+    <div class="icons">✝️ 🌿 🕊️</div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeToggleMobile = document.getElementById("themeToggleMobile");
+
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      themeToggleMobile.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem("theme") || "light");
+
+    themeToggle.addEventListener("click", () =>
+      applyTheme(document.body.getAttribute("data-theme")==="dark" ? "light":"dark")
+    );
+    themeToggleMobile.addEventListener("click", () =>
+      applyTheme(document.body.getAttribute("data-theme")==="dark" ? "light":"dark")
+    );
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("show"));
+
+    /* -------------------------
+       MOSTRAR CANTOS GREGORIANOS
+    -------------------------- */
+    const btnGregorianos = document.getElementById("btnGregorianos");
+    const gregorianosBox = document.getElementById("gregorianosBox");
+
+    btnGregorianos.addEventListener("click", () => {
+      gregorianosBox.style.display = gregorianosBox.style.display === "block" ? "none" : "block";
+      btnGregorianos.textContent = gregorianosBox.style.display === "block"
+        ? "Ocultar Cantos"
+        : "Escuchar Gregorianos";
+    });
+  </script>
+
+</body>
+</html>
